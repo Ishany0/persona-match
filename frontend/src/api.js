@@ -25,6 +25,9 @@ export const registerUser = (name, email, password) =>
 export const loginUser = (email, password) =>
   request("/login", { method: "POST", body: JSON.stringify({ email, password }) });
 
+export const resendVerification = (email) =>
+  request("/resend-verification", { method: "POST", body: JSON.stringify({ email }) });
+
 export const getProfile = (userId) => request(`/profile/${userId}`);
 
 export const updateProfile = (userId, bio, interests, personality_tags) =>
@@ -52,3 +55,9 @@ export const sendMessage = (senderId, receiverId, body) =>
 
 export const getConversation = (userId, otherId) =>
   request(`/messages/${userId}/${otherId}`);
+
+export const forgotPassword = (email) =>
+  request("/forgot-password", { method: "POST", body: JSON.stringify({ email }) });
+
+export const resetPassword = (token, password) =>
+  request("/reset-password", { method: "POST", body: JSON.stringify({ token, password }) });

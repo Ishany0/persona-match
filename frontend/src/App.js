@@ -7,6 +7,8 @@ import Profile from "./pages/Profile";
 import Questionnaire from "./pages/Questionnaire";
 import Matches from "./pages/Matches";
 import "./App.css";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
 
 function App() {
   const [user, setUser] = useState(() => {
@@ -20,6 +22,8 @@ function App() {
       <Routes>
         <Route path="/login" element={<Login setUser={setUser} />} />
         <Route path="/register" element={<Register setUser={setUser} />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password/:token" element={<ResetPassword />} />
         <Route
           path="/profile"
           element={user ? <Profile user={user} setUser={setUser} /> : <Navigate to="/login" />}
