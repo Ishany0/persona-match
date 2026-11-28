@@ -2,12 +2,22 @@
 // Small wrapper around fetch so we don't repeat ourselves in every page.
 // Backend is expected to be running on localhost:5000 (see backend/app.py).
 
-const BASE_URL = "http://localhost:5000/api";
+const BASE_URL = `${(process.env.REACT_APP_API_URL || "http://localhost:5000").replace(/\/$/, "")}/api`;
 
 async function request(path, options = {}) {
+  let accessToken;
+  try {
+    accessToken = JSON.parse(localStorage.getItem("pm_user") || "null")?.access_token;
+  } catch {
+    // A malformed saved session must not prevent login or public requests.
+  }
   const res = await fetch(`${BASE_URL}${path}`, {
-    headers: { "Content-Type": "application/json" },
     ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+      ...options.headers,
+    },
   });
 
   const data = await res.json().catch(() => ({}));
@@ -52,3 +62,9 @@ export const sendMessage = (senderId, receiverId, body) =>
 
 export const getConversation = (userId, otherId) =>
   request(`/messages/${userId}/${otherId}`);
+
+export const resendVerification = (email) =>
+  request("/resend-verification", { method: "POST", body: JSON.stringify({ email }) });
+
+export const forgotPassword = (email) =>
+  request("/forgot-password", { method: "POST", body: JSON.stringify({ email }) });

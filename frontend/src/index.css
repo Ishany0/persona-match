@@ -1,44 +1,34 @@
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 100 1000; font-display: swap; src: url("./assets/dm-sans-latin-variable.woff2") format("woff2"); }
 * { box-sizing: border-box; }
-
 :root {
-  --bg: #f5f4fb;
-  --bg-2: #eef5fb;
-  --surface: rgba(255,255,255,.88);
-  --surface-solid: #ffffff;
-  --text: #1f2533;
-  --muted: #73798a;
-  --line: #e8e8ef;
-  --primary: #ffb52f;
-  --primary-strong: #f39b00;
-  --navy: #202938;
-  --lavender: #e9e3ff;
-  --peach: #ffe7d7;
-  --mint: #ddf4ee;
-  --pink: #f9e1ed;
-  --danger: #b84255;
-  --shadow: 0 20px 60px rgba(41, 43, 66, .09);
-  --shadow-sm: 0 10px 28px rgba(41, 43, 66, .07);
-  --radius-xl: 28px;
-  --radius-lg: 22px;
-  --radius-md: 14px;
-  --font: "DM Sans", system-ui, sans-serif;
-  --heading: "Manrope", system-ui, sans-serif;
+  --bg: #f8f7f3;
+  --surface: #ffffff;
+  --ink: #272822;
+  --muted: #6e7067;
+  --accent: #bb5133;
+  --accent-dark: #a44227;
+  --line: #e6e4dc;
+  --peach: #f5e7dc;
+  --sage: #e6edde;
+  --lavender: #eae6f4;
+  --radius: 20px;
+  --font: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
-
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  min-width: 320px;
-  background:
-    radial-gradient(circle at 10% 15%, rgba(255, 215, 235, .48), transparent 28%),
-    radial-gradient(circle at 90% 80%, rgba(201, 235, 255, .46), transparent 31%),
-    linear-gradient(135deg, var(--bg), #fbfaff 55%, var(--bg-2));
-  color: var(--text);
-  font-family: var(--font);
-  -webkit-font-smoothing: antialiased;
-}
+html { scroll-behavior: smooth; scroll-padding-top: 112px; }
+body { margin: 0; min-width: 320px; background: var(--bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; font-size: 15px; line-height: 1.6; }
 button, input, textarea, select { font: inherit; }
+button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .55; }
 a { color: inherit; text-decoration: none; }
-::selection { background: var(--navy); color: #fff; }
-:focus-visible { outline: 3px solid rgba(255,181,47,.45); outline-offset: 3px; }
+img, svg { display: block; max-width: 100%; }
+button svg, a svg { flex-shrink: 0; }
+::selection { color: var(--ink); background: #ead5bd; }
+:focus-visible { outline: 3px solid #91613c; outline-offset: 4px; }
+button:focus:not(:focus-visible) { outline: none; }
+h1, h2, h3, h4, p { margin-top: 0; }
+h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -.045em; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
