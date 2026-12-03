@@ -148,7 +148,7 @@ def send_verification_email(to_email, token):
     link = f"{APP_BASE_URL}/api/verify/{token}"
     if not SMTP_HOST:
         # dev mode: no mail server configured, print the link so the flow can still be tested
-        print(f"[DEV] verification link for {to_email}: {link}")
+        print(f"[DEV] verification link for {to_email}: {link}", flush=True)
         return True
 
     msg = EmailMessage()
@@ -176,7 +176,7 @@ def send_verification_email(to_email, token):
 def send_password_reset_email(to_email, token):
     link = f"{FRONTEND_URL}/reset-password/{token}"
     if not SMTP_HOST:
-        print(f"[DEV] password reset link for {to_email}: {link}")   # dev mode, same as verification
+        print(f"[DEV] password reset link for {to_email}: {link}", flush=True)   # dev mode, same as verification
         return True
 
     msg = EmailMessage()
@@ -329,10 +329,6 @@ def login():
 
     if row is None or not check_password_hash(row["password_hash"], password):
         return jsonify({"error": "Invalid credentials"}), 401
-
-    # right password but the email was never verified -> not allowed in yet
-    if row["status"] != STATUS_VERIFIED:
-        return jsonify({"error": "Please verify your email before logging in"}), 403
 
     return jsonify(user_to_dict(row)), 200
 
