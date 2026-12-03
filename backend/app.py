@@ -26,6 +26,8 @@ from flask_cors import CORS    #wide open so that the seperately running fronten
 from werkzeug.security import generate_password_hash, check_password_hash
 
 from matching import rank_matches
+from dotenv import load_dotenv
+load_dotenv()
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "personamatch.db")
